@@ -23,7 +23,6 @@ packages/games/    @web-games/games — the games, framework-free TypeScript on 
   src/registry.ts  discovers every src/<slug>/manifest.ts
   src/online.ts    which games are playable online
   src/tiem-banh-may/  Tiệm Bánh Mây (bakery sim, saved to the account), see DESIGN.md
-  archived/        games pulled from the portal (not discovered, built or tested)
 ```
 
 ## Commands
