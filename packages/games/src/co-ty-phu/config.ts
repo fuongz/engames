@@ -120,7 +120,6 @@ export const BOARD: Square[] = [
 
 export const SQUARES = BOARD.length;
 export const JAIL = 10;
-export const GO_TO_JAIL = 30;
 /** The squares of each group, by group number (0..9). */
 export const GROUPS: number[][] = Array.from({ length: 10 }, (_, g) => BOARD.flatMap((sq, i) => (sq.group === g ? [i] : [])));
 export const ownable = (sq: number) => BOARD[sq]?.price > 0 && BOARD[sq]?.kind !== "tax";

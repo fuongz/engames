@@ -128,38 +128,6 @@ export function roundButton(
   });
 }
 
-/** A stitched card with a title, an icon at the top right and wrapped lines. */
-export function infoCard(
-  app: App,
-  x: number,
-  y: number,
-  w: number,
-  title: string,
-  lines: { text: string; color?: string }[],
-  ic?: KitIcon,
-): Rect {
-  const { ctx } = app;
-  const wrapped = lines.flatMap((l) =>
-    wrap(ctx, l.text, w - 92, 19).map((t) => ({ text: t, color: l.color })),
-  );
-  const r = { x, y, w, h: 58 + wrapped.length * 27 };
-  framed(ctx, r, C.card, 26);
-  text(ctx, title, r.x + 22, r.y + 30, {
-    size: 25,
-    align: "left",
-    maxWidth: r.w - 110,
-  });
-  if (ic) drawIcon(app, ic, r.x + r.w - 48, r.y + 40, 56);
-  wrapped.forEach((l, i) => {
-    text(ctx, l.text, r.x + 22, r.y + 64 + i * 27, {
-      size: 19,
-      align: "left",
-      fill: l.color ?? C.text,
-    });
-  });
-  return r;
-}
-
 /** One piece of a toolbar: an icon with text, or a button. */
 export type ToolbarItem =
   | {

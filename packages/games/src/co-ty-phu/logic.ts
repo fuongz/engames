@@ -309,7 +309,6 @@ export function decider(s: Game): number {
 }
 
 export const alive = (s: Game) => s.players.flatMap((p, i) => (p.out ? [] : [i]));
-export const groupOf = (sq: number) => BOARD[sq]?.group ?? -1;
 /** Does `seat` own every deed of the group? */
 export const ownsGroup = (s: Game, seat: number, group: number) => group >= 0 && GROUPS[group].every((q) => s.owner[q] === seat);
 export const countOwned = (s: Game, seat: number, group: number) => GROUPS[group].filter((q) => s.owner[q] === seat).length;
@@ -612,9 +611,6 @@ function nextTurn(s: Game) {
   s.phase = "turn";
   s.events.push({ type: "turn", seat: next });
 }
-
-/** End the game now on net worth (the time limit ran out mid-turn and the clock is strict). */
-export const endOnTime = (s: Game) => s.phase !== "over" && finish(s, "time");
 
 // ---------------------------------------------------------------- auctions
 

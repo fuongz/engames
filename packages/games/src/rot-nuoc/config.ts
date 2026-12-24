@@ -34,9 +34,6 @@ export const hiddenFor = (level: number) =>
 /** Solvable layouts generated per level; the one the solver finds hardest is kept. */
 export const CANDIDATES = 5;
 
-/** At most this many tubes per row; more than that wraps to a second row. */
-export const ROW_MAX = 8;
-
 // Liquid palette (ad: purple, indigo, olive, grey, red, pink, sky, green,
 // orange), plus three more for the hardest levels.
 export const COLORS = [

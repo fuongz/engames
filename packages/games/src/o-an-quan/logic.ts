@@ -91,8 +91,6 @@ export const wrap = (p: number) => ((p % PITS) + PITS) % PITS;
 export const hasQuan = (g: Game, p: number) => isQuanPit(p) && g.quan[quanIdx(p)];
 /** Anything in the pit at all. */
 export const hasStones = (g: Game, p: number) => g.dan[p] > 0 || hasQuan(g, p);
-/** Points in a pit. */
-export const pitValue = (g: Game, p: number) => g.dan[p] + (hasQuan(g, p) ? QUAN_VALUE : 0);
 
 export function newGame(first: Seat = 0, quanNon = false): Game {
   const dan = new Array(PITS).fill(DAN_START);

@@ -140,7 +140,6 @@ export function button(
 
 export const GREEN: [string, string] = ["#7ee04f", "#2f9a2a"];
 export const ORANGE: [string, string] = ["#ffb347", "#e8641c"];
-export const GREY: [string, string] = ["#b9a99a", "#7d6b5c"];
 
 /** A rounded label pill for the HUD. */
 export function pill(ctx: Ctx, r: Rect) {

@@ -30,8 +30,6 @@ export const BOUNDS = { left: 6, right: W - 6, bottom: H - 10 };
 // ---------------------------------------------------------------- the level
 
 export const LEVEL_TIME = 60;
-/** The earth starts here; objects are placed between these depths. */
-export const GROUND_Y = 178;
 export const BOARD_TOP = 280;
 export const BOARD_BOTTOM = 920;
 export const BOARD_MARGIN = 22;

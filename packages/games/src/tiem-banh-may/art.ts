@@ -585,31 +585,6 @@ export function clockIcon(
   ctx.lineCap = "butt";
 }
 
-// ---------------------------------------------------------------- pieces
-
-/** Coin + cream pill with a number, the reference's money counter. */
-export function coinCounter(
-  ctx: Ctx,
-  x: number,
-  y: number,
-  label: string,
-  h = 46,
-) {
-  ctx.font = `800 ${h * 0.6}px ${FONT}`;
-  const w = Math.max(96, ctx.measureText(label).width + h + 28);
-  panel(
-    ctx,
-    { x: x + h * 0.35, y: y + h * 0.12, w, h: h * 0.76 },
-    { fill: C.cream, radius: h * 0.38, line: 3.5 },
-  );
-  text(ctx, label, x + h * 0.35 + (w + h * 0.55) / 2, y + h / 2, {
-    size: h * 0.56,
-    fill: C.text,
-  });
-  coin(ctx, x + h / 2, y + h / 2, h / 2);
-  return h * 0.35 + w;
-}
-
 /** A cream chip with text, for HUD facts (clock, reputation). */
 export function chip(
   ctx: Ctx,
@@ -768,21 +743,6 @@ export function tableShadow(ctx: Ctx, cx: number, y: number, w: number) {
   ctx.restore();
 }
 
-/** A picture standing on the table at `bottom`, with its shadow under it. */
-export function onTable(
-  ctx: Ctx,
-  img: HTMLImageElement | undefined,
-  cx: number,
-  bottom: number,
-  w: number,
-  h: number,
-) {
-  if (!img?.naturalWidth) return;
-  const k = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-  tableShadow(ctx, cx, bottom - 4, img.naturalWidth * k * 1.08);
-  sprite(ctx, img, cx, bottom, w, h, "bottom");
-}
-
 /** Where a fraction `f` of an image's height lands once drawn by `cover`. */
 export function coverY(
   img: HTMLImageElement | undefined,
@@ -846,37 +806,6 @@ export function dialog(ctx: Ctx, r: Rect, title: string): Rect {
     maxWidth: tw - 30,
   });
   return { x: inner.x + 10, y: inner.y + 14, w: inner.w - 20, h: inner.h - 24 };
-}
-
-/** Page heading on the paper ("Main" in the reference): brown text over a soft band and a rule. */
-export function paperHeading(
-  ctx: Ctx,
-  paper: Rect,
-  label: string,
-  right?: string,
-) {
-  const y = paper.y + 34;
-  ctx.fillStyle = "rgba(233, 205, 160, 0.45)";
-  rr(ctx, paper.x + paper.w / 2 - 90, y - 18, 180, 36, 18);
-  ctx.fill();
-  text(ctx, label, paper.x + paper.w / 2, y, {
-    size: 24,
-    fill: C.muted,
-    maxWidth: paper.w - 140,
-  });
-  if (right)
-    text(ctx, right, paper.x + paper.w - 22, y + 4, {
-      size: 18,
-      fill: "#c9a98a",
-      align: "right",
-    });
-  ctx.strokeStyle = "#e6cfa9";
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(paper.x + 24, y + 28);
-  ctx.lineTo(paper.x + paper.w - 24, y + 28);
-  ctx.stroke();
-  return y + 40;
 }
 
 /** Round orange close button with a cream cross. */

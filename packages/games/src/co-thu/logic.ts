@@ -54,7 +54,6 @@ const TRAP_OWNER: number[] = Array.from({ length: SQUARES }, (_, s) => (TRAPS[RE
 export const isWater = (s: number) => WATER_MASK[s];
 /** Whose trap this square is (0 for none). */
 export const trapOwner = (s: number) => TRAP_OWNER[s];
-export const isDen = (s: number) => s === DEN[RED] || s === DEN[BLUE];
 
 export const sideOf = (piece: number): Side | 0 => (piece > 0 ? RED : piece < 0 ? BLUE : 0);
 export const rankOf = (piece: number) => Math.abs(piece) as Rank | 0;

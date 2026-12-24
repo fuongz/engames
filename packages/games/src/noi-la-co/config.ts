@@ -151,8 +151,6 @@ export const WORDS: Record<WordId, WordDef> = {
   "dam-lay": { group: "ground", kind: "twist", name: { vi: "Đầm lầy", en: "Swamp" }, aliases: ["bùn", "lầy", "sình", "bùn lầy", "mud", "bog", "marsh"], dur: 18 },
 };
 
-export const isWordId = (v: unknown): v is WordId => typeof v === "string" && Object.hasOwn(WORDS, v);
-
 /** The three ground words replace one another. */
 export const GROUND_WORDS: readonly WordId[] = ["sa-mac", "bang", "dam-lay"];
 

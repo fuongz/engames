@@ -16,13 +16,11 @@ export const LACQUER_DARK = "#2c0d0a";
 export const GOLD = "#e9b949";
 export const GOLD_DARK = "#a8741f";
 export const PAPER = "#fbf1dc";
-export const PAPER_DARK = "#efdfbd";
 export const INK = "#2b1a12";
 export const INK_SOFT = "#7a6250";
 export const JADE = "#1f7a5c";
 export const JADE_DARK = "#145440";
 export const RED = "#c8302a";
-export const GREEN = "#2f9e6a";
 
 // ---------------------------------------------------------------- text
 

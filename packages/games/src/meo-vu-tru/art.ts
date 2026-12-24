@@ -11,7 +11,6 @@ type Img = HTMLImageElement | null;
 
 export const FONT = '"Baloo 2", system-ui, sans-serif';
 export const INK = "#1b1240";
-export const CREAM = "#fff6e0";
 export const GOLD = "#ffd23f";
 export const SPACE = "#1a1060";
 

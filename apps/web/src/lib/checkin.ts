@@ -6,7 +6,6 @@
 
 const HOUR = 3_600_000;
 export const DAY_MS = 24 * HOUR;
-export const WEEK_MS = 7 * DAY_MS;
 /** Asia/Ho_Chi_Minh is UTC+7 all year (no daylight saving). */
 const VN_OFFSET = 7 * HOUR;
 
@@ -85,11 +84,6 @@ export function cycleAmount(n: number): number {
 /** The 0-based slot of streak day `n` in the 7-day calendar (6 = the chest). */
 export function cycleIndex(n: number): number {
   return (Math.max(n, 1) - 1) % CYCLE_LENGTH;
-}
-
-/** The chest is the cycle's last day. */
-export function isChestDay(n: number): boolean {
-  return cycleIndex(n) === CYCLE_LENGTH - 1;
 }
 
 export interface CheckinMilestone {

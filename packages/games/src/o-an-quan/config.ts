@@ -13,7 +13,6 @@ export const H = 960;
  * Step +1 goes round anticlockwise as drawn.
  */
 export const PITS = 12;
-export const QUAN_PITS = [0, 6] as const;
 /** Small stones ("dân") in each of the ten square pits at the start. */
 export const DAN_START = 5;
 /** A captured quan stone is worth this many dân. */

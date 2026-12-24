@@ -125,8 +125,6 @@ const STEPS: Step[] = [
   },
 ];
 
-export const TOUR_STEPS = STEPS.length;
-
 /** Draw the tour's current step over the screen (call after the screen). */
 export function drawTour(app: App) {
   if (app.tour === null) return;

@@ -29,7 +29,6 @@ export const MAX_POWER = 10;
 // ---------------------------------------------------------------- weapons
 
 export type Family = "spread" | "laser" | "bolt";
-export const FAMILIES: Family[] = ["spread", "laser", "bolt"];
 
 /** Per power level 1–10 (index 0–9). */
 export const SPREAD = {
@@ -142,8 +141,6 @@ export const ENEMIES: Record<EnemyKind, EnemyDef> = {
   boss3: { hp: 950, r: 110, score: 16000, fish: 1, fishN: 18, orb: 0, fire: 0 },
 };
 
-export const BOSS_NAMES = ["boss1", "boss2", "boss3"] as const;
-
 // ---------------------------------------------------------------- enemy bullets
 
 export type BulletKind = "hairball" | "dart" | "yarn";
@@ -182,7 +179,6 @@ export const MAX_MISSILES = 9;
 
 /** Seconds from launch to the blast. */
 export const MISSILE_FLIGHT = 0.45;
-export const MISSILE_DMG = 60;
 /** Bosses lose this share of their full HP to a missile. */
 export const MISSILE_BOSS_SHARE = 0.12;
 

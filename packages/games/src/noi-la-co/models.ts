@@ -268,14 +268,3 @@ export function reedModel(): BufferGeometry {
   v.box(0, 0.5, 0, 0.08, 0.12, 0.08, P.trunk);
   return v.build();
 }
-
-/** A banana plant out in the shallows, for the far corners. */
-export function palmModel(): BufferGeometry {
-  const v = new Voxels();
-  v.box(0, 0, 0, 0.22, 1.5, 0.22, P.trunk);
-  v.box(0, 1.5, 0, 1.5, 0.08, 0.34, P.leaf);
-  v.box(0, 1.52, 0, 0.34, 0.08, 1.5, P.leafDark);
-  v.box(0, 1.6, 0, 0.9, 0.08, 0.9, P.leaf);
-  v.box(0.16, 1.24, 0.14, 0.18, 0.26, 0.18, P.banana);
-  return v.build();
-}
